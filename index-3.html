@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuliza — Increase Your Fuliza Limit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#30B54A;
+    --green-dark:#26903a;
+    --purple:#6F2C91;
+    --purple-tint:rgba(111,44,145,.07);
+    --bg:#FFFFFF;
+    --bg-2:#F7F7F5;
+    --text:#111111;
+    --text-2:#6E6E73;
+    --text-3:#9a9a9e;
+    --border:#E7E7E7;
+    --border-2:#DFDFDC;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --display:'Fraunces',serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--text);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    *{scroll-behavior:auto !important;}
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.7);
+    backdrop-filter:blur(16px) saturate(180%);
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease);
+  }
+  header.scrolled{border-bottom-color:var(--border);}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:19px;
+    letter-spacing:-0.01em;
+    display:flex;align-items:center;gap:9px;
+  }
+  .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;}
+  .nav-cta{
+    font-weight:600;font-size:13.5px;
+    padding:9px 19px;border-radius:100px;
+    background:var(--text);color:#fff;
+    transition:transform .25s var(--ease), background .25s var(--ease);
+  }
+  .nav-cta:hover{background:var(--green-dark);transform:translateY(-1px);}
+
+  /* ---------- hero ---------- */
+  .hero{padding:132px 0 108px;text-align:center;position:relative;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11.5px;font-weight:500;
+    color:var(--purple);letter-spacing:.06em;text-transform:uppercase;
+    margin-bottom:26px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .eyebrow::before{content:"";width:16px;height:1px;background:var(--purple);opacity:.5;}
+  .eyebrow::after{content:"";width:16px;height:1px;background:var(--purple);opacity:.5;}
+
+  h1{
+    font-family:var(--display);
+    font-weight:400;
+    font-style:normal;
+    font-size:clamp(42px,7vw,74px);
+    letter-spacing:-0.02em;
+    line-height:1.05;
+    max-width:760px;
+    margin:0 auto 26px;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--green-dark);}
+
+  .hero p{
+    font-size:18px;color:var(--text-2);
+    max-width:440px;margin:0 auto 40px;font-weight:400;
+  }
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--text);color:#fff;
+    font-weight:600;font-size:15px;
+    padding:16px 32px;border-radius:100px;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease);
+  }
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(48,181,74,.5);}
+  .btn-primary svg{width:15px;height:15px;transition:transform .25s var(--ease);}
+  .btn-primary:hover svg{transform:translateX(3px);}
+
+  .hero-rule{
+    width:1px;height:64px;
+    margin:88px auto 0;
+    background:linear-gradient(to bottom, var(--border), transparent);
+  }
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    overflow:hidden;
+    padding:16px 0;
+    white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-flex;
+    animation:scroll-left 34s linear infinite;
+  }
+  .ticker-item{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:13px;font-weight:500;
+    color:var(--text-2);
+    padding:0 28px;
+    border-right:1px solid var(--border);
+  }
+  .ticker-item .amt{color:var(--text);font-weight:600;}
+  .ticker-item .fee{color:var(--purple);}
+  @keyframes scroll-left{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track{animation:none;}
+  }
+
+  /* ---------- section shell — full-bleed bands, no floating cards ---------- */
+  section{padding:100px 0;}
+  .band-alt{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+
+  .section-head{max-width:560px;margin:0 auto 56px;}
+  .section-head.center{text-align:center;margin-left:auto;margin-right:auto;}
+  .section-label{
+    font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--purple);margin-bottom:14px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(28px,3.6vw,40px);
+    letter-spacing:-0.02em;
+    margin-bottom:12px;
+  }
+  .section-head p{color:var(--text-2);font-size:16px;}
+
+  /* ---------- pricing ledger ---------- */
+  .ledger{max-width:660px;margin:0 auto;}
+  .ledger-head{
+    display:flex;justify-content:space-between;
+    padding:0 4px 14px;
+    font-family:var(--mono);
+    font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);
+    border-bottom:1px solid var(--border-2);
+  }
+  .tier-row{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:19px 4px;
+    border-bottom:1px solid var(--border);
+    transition:padding-left .25s var(--ease), border-color .25s var(--ease);
+    position:relative;
+  }
+  .tier-row:hover{padding-left:12px;border-color:var(--border-2);}
+  .tier-row:hover::before{
+    content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--green);border-radius:2px;
+  }
+  .tier-left{display:flex;align-items:baseline;gap:10px;}
+  .tier-amount{
+    font-family:var(--mono);
+    font-size:18px;font-weight:600;
+    letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .tier-amount .ksh{font-size:12px;color:var(--text-3);font-weight:500;margin-right:2px;}
+  .tier-badge{
+    font-family:var(--body);
+    font-size:10.5px;font-weight:600;
+    color:var(--green-dark);
+    background:rgba(48,181,74,.1);
+    padding:3px 9px;border-radius:100px;
+    letter-spacing:.01em;
+  }
+  .tier-right{display:flex;align-items:baseline;gap:8px;}
+  .tier-fee-label{font-size:11.5px;color:var(--text-3);}
+  .tier-fee{
+    font-family:var(--mono);
+    font-size:15px;font-weight:600;color:var(--purple);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- payment ---------- */
+  .pay-card{
+    max-width:440px;margin:0 auto;
+    border:1px solid var(--border);border-radius:18px;
+    padding:38px;
+    background:var(--bg);
+    box-shadow:0 30px 70px -36px rgba(0,0,0,.16);
+  }
+  .field{margin-bottom:20px;}
+  .field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:8px;}
+  .field-input{
+    display:flex;align-items:center;
+    border:1px solid var(--border);border-radius:10px;
+    padding:0 14px;background:var(--bg-2);
+    transition:border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+  }
+  .field-input:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(48,181,74,.12);background:var(--bg);}
+  .field-prefix{
+    font-family:var(--mono);
+    font-size:14px;color:var(--text-2);font-weight:600;
+    padding-right:9px;border-right:1px solid var(--border);margin-right:10px;
+  }
+  .field-input input{
+    border:none;background:transparent;outline:none;
+    padding:13px 0;font-size:15px;font-weight:500;width:100%;color:var(--text);
+    font-family:var(--mono);
+  }
+  .field-input input::placeholder{color:var(--text-3);font-family:var(--body);}
+
+  .pay-btn{
+    width:100%;background:var(--green);color:#fff;
+    font-weight:600;font-size:15px;padding:16px 0;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    transition:background .2s var(--ease), transform .2s var(--ease);
+    margin-top:10px;
+  }
+  .pay-btn:hover{background:var(--green-dark);}
+  .pay-btn:active{transform:scale(.98);}
+  .pay-btn:disabled{opacity:.65;cursor:default;}
+
+  .pay-note{display:flex;align-items:center;gap:6px;justify-content:center;font-size:12px;color:var(--text-3);margin-top:18px;}
+  .spinner{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite;display:none;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .pay-status{margin-top:14px;font-size:13px;text-align:center;font-weight:500;min-height:18px;color:var(--text-2);}
+  .pay-status.success{color:var(--green-dark);}
+
+  /* ---------- features ---------- */
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    max-width:920px;margin:0 auto;
+    border-top:1px solid var(--border);border-left:1px solid var(--border);
+  }
+  .feature{
+    padding:34px 28px;
+    border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  }
+  .feature h3{font-family:var(--display);font-weight:500;font-size:17px;margin-bottom:7px;letter-spacing:-0.01em;}
+  .feature p{font-size:13.5px;color:var(--text-2);line-height:1.55;}
+  @media (max-width:720px){.features{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.features{grid-template-columns:1fr;}}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;}
+  .contact-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px;}
+  .contact-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:100px;font-weight:600;font-size:14.5px;
+    transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+  }
+  .contact-btn svg{width:16px;height:16px;}
+  .contact-btn.whatsapp{background:var(--green);color:#fff;}
+  .contact-btn.call{background:var(--bg);color:var(--text);border:1px solid var(--border-2);}
+  .contact-btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -12px rgba(0,0,0,.25);}
+  .contact-phone{font-family:var(--mono);}
+
+  /* ---------- footer ---------- */
+  footer{padding:36px 0;}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text-3);}
+  footer .wrap span:last-child{font-family:var(--mono);}
+
+  @media (max-width:600px){
+    .hero{padding:100px 0 72px;}
+    section{padding:72px 0;}
+    .pay-card{padding:28px 22px;}
+    footer .wrap{flex-direction:column;gap:8px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>Fuliza</div>
+    <a href="#pay" class="nav-cta">Get Started</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow reveal">Instant Increment</div>
+    <h1 class="reveal">Need a <em>higher</em> Fuliza limit?</h1>
+    <p class="reveal">We've got you covered. Increase your limit quickly and enjoy greater flexibility.</p>
+    <a href="#pay" class="btn-primary reveal">
+      Top up now
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-rule reveal"></div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<section class="band-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="section-label">Increment tiers</div>
+      <h2>Available Fuliza limits</h2>
+      <p>Choose the amount that fits how you play. Every tier includes a small processing fee.</p>
+    </div>
+    <div class="ledger reveal">
+      <div class="ledger-head">
+        <span>Amount</span>
+        <span>Fee</span>
+      </div>
+      <div id="tierList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="pay">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="section-label">Payment</div>
+      <h2>Complete your payment</h2>
+      <p>Pay conveniently using M-Pesa STK Push. Your game balance updates as soon as payment is confirmed.</p>
+    </div>
+
+    <form class="pay-card reveal" id="payForm">
+      <div class="field">
+        <label for="phone">Phone number</label>
+        <div class="field-input">
+          <span class="field-prefix">+254</span>
+          <input type="tel" id="phone" placeholder="7XX XXX XXX" inputmode="numeric" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="amount">Amount (Ksh)</label>
+        <div class="field-input">
+          <span class="field-prefix">Ksh</span>
+          <input type="number" id="amount" placeholder="1000" min="1" required>
+        </div>
+      </div>
+      <button type="submit" class="pay-btn" id="payBtn">
+        <span class="spinner" id="spinner"></span>
+        <span id="payBtnText">Pay with M-Pesa</span>
+      </button>
+      <div class="pay-status" id="payStatus"></div>
+      <div class="pay-note">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 1.5 2.5 3.8v3.7c0 3.4 2.3 6.4 5.5 7.4 3.2-1 5.5-4 5.5-7.4V3.8L8 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Secured by M-Pesa STK Push
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="band-alt">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="section-label">Why choose us</div>
+      <h2>Built to be effortless</h2>
+    </div>
+    <div class="features reveal" id="featuresGrid"></div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-bottom:0;">
+      <div class="section-label">Support</div>
+      <h2>Need help?</h2>
+      <p>For inquiries or orders, contact us on WhatsApp or call</p>
+    </div>
+    <div class="contact-actions reveal">
+      <a class="contact-btn whatsapp" href="https://wa.me/254769174602" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.35 5.07L2 22l5.06-1.33A9.94 9.94 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.4-1.18l-.31-.18-3.02.79.8-2.94-.2-.32A7.94 7.94 0 0 1 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.99c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.55.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.56.2-1.04.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+        WhatsApp
+      </a>
+      <a class="contact-btn call" href="tel:0769174602">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="contact-phone">0769 174 602</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fuliza</span>
+    <span>Not affiliated with Safaricom</span>
+  </div>
+</footer>
+
+<script>
+  const tiers = [
+    [500, 50], [1000, 79], [2000, 140], [5000, 210],
+    [7500, 320], [10000, 490], [15000, 670], [18000, 810],
+    [20000, 980], [25000, 1150], [30000, 1500], [38000, 1990]
+  ];
+  const POPULAR = 5000;
+  const fmt = n => n.toLocaleString('en-KE');
+
+  const tickerTrack = document.getElementById('tickerTrack');
+  const tickerHTML = tiers.map(([amount, fee]) =>
+    `<span class="ticker-item"><span class="amt">Ksh ${fmt(amount)}</span><span class="fee">+${fmt(fee)}</span></span>`
+  ).join('');
+  tickerTrack.innerHTML = tickerHTML + tickerHTML; // duplicated for seamless loop
+
+  const tierList = document.getElementById('tierList');
+  tiers.forEach(([amount, fee]) => {
+    const row = document.createElement('div');
+    row.className = 'tier-row';
+    row.innerHTML = `
+      <span class="tier-left">
+        <span class="tier-amount"><span class="ksh">Ksh</span>${fmt(amount)}</span>
+        ${amount === POPULAR ? '<span class="tier-badge">Most popular</span>' : ''}
+      </span>
+      <span class="tier-right">
+        <span class="tier-fee-label">Fee</span>
+        <span class="tier-fee">Ksh ${fmt(fee)}</span>
+      </span>
+    `;
+    tierList.appendChild(row);
+  });
+
+  const features = [
+    { title: 'Fast processing', desc: 'Balances update within moments of a confirmed payment.' },
+    { title: 'Instant approval', desc: 'No waiting on manual review \u2014 approval happens automatically.' },
+    { title: 'Safe and reliable', desc: 'Every payment runs through M-Pesa\u2019s secure STK Push flow.' },
+    { title: 'Available across Kenya', desc: 'Works anywhere you have M-Pesa and a mobile signal.' },
+    { title: '24/7 support', desc: 'Reach us on WhatsApp or by phone any time you need help.' }
+  ];
+  const grid = document.getElementById('featuresGrid');
+  features.forEach((f, i) => {
+    const el = document.createElement('div');
+    el.className = 'feature';
+    el.innerHTML = `
+      <h3>${f.title}</h3>
+      <p>${f.desc}</p>
+    `;
+    grid.appendChild(el);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 8));
+
+  const form = document.getElementById('payForm');
+  const payBtn = document.getElementById('payBtn');
+  const payBtnText = document.getElementById('payBtnText');
+  const spinner = document.getElementById('spinner');
+  const payStatus = document.getElementById('payStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const phone = document.getElementById('phone').value.trim();
+    const amount = document.getElementById('amount').value.trim();
+    if (!phone || !amount) return;
+
+    payBtn.disabled = true;
+    spinner.style.display = 'inline-block';
+    payBtnText.textContent = 'Sending request…';
+    payStatus.textContent = '';
+    payStatus.className = 'pay-status';
+
+    try {
+      // Replace with your real STK Push endpoint, e.g.:
+      // const res = await fetch('/api/stk-push', { method: 'POST', body: JSON.stringify({ phone, amount }) });
+      await new Promise(r => setTimeout(r, 1600));
+      payBtnText.textContent = 'Pay with M-Pesa';
+      payStatus.textContent = 'Check your phone to enter your M-Pesa PIN and confirm.';
+      payStatus.classList.add('success');
+    } catch (err) {
+      payBtnText.textContent = 'Pay with M-Pesa';
+      payStatus.textContent = 'Something went wrong. Please try again.';
+    } finally {
+      spinner.style.display = 'none';
+      payBtn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
